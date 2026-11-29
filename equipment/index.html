@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>マイデータ｜装備・パーツUI Ver.6</title>
+<style>
+:root{color-scheme:dark;--bg:#191b1f;--panel:#25272c;--cell:#303238;--edge:#42454c;--ink:#f5f5f5;--dim:#bfc1c7;--accent:#5cb6b3}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,'Yu Gothic',Meiryo,sans-serif}header{background:#24262b;border-bottom:1px solid var(--edge);padding:16px max(18px,calc((100vw - 1200px)/2))}header strong{font-size:22px}header small{display:block;color:var(--dim);font-size:14px}main{max-width:1200px;margin:auto;padding:23px 16px 44px}h1{font-size:26px;margin:0 0 6px}h2{font-size:21px;margin:0 0 16px}p{margin:0 0 15px;color:var(--dim)}.tip{padding:12px 14px;background:var(--cell);border-left:3px solid var(--accent);border-radius:8px;margin:14px 0 18px}.layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,.8fr);gap:16px;align-items:start}.panel{background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:18px}.geargrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:0;row-gap:16px;align-items:start}.gear{display:flex;flex-direction:column;align-items:center;gap:4px;border:2px solid transparent;border-radius:14px;background:transparent;color:var(--ink);padding:12px 3px 11px;min-width:0;cursor:pointer}.gear.selected{border-color:var(--accent);background:#34373c}.gear:focus-visible,.pmark:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #a5eae2;outline-offset:2px}.gear-name{font-size:16px;font-weight:800;margin-bottom:5px}.ring{width:min(100%,126px);aspect-ratio:1;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#151619;border:2px solid #171717}.ring img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;aspect-ratio:1}.pmarks{width:min(100%,122px);display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:0}.pmark{height:10px;border:1px solid #16171a;border-radius:8px;background:var(--part);box-shadow:0 0 0 1px #666b75;cursor:pointer;padding:0}.pmark[style*="transparent"]{background:transparent;border:1px dashed #666b75;box-shadow:none}.pmark.active{outline:2px solid #f5c66b;outline-offset:2px}.state{font-size:14px;color:var(--dim);font-weight:600;margin-top:5px;text-align:center}.divider{border-top:1px solid var(--edge);margin:18px 0}.field{margin:16px 0}.field>label{display:block;font-size:16px;font-weight:800;margin-bottom:7px}.preview{display:flex;align-items:center;gap:14px}.preview img{width:98px;height:98px;aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:center;clip-path:circle(50% at 50% 50%)}.preview strong{font-size:19px}.preview span{display:block;color:var(--dim)}select{width:100%;height:48px;border-radius:9px;border:1px solid #6b6e78;background:var(--cell);color:var(--ink);padding:0 12px;font-size:17px}.choices{display:flex;flex-wrap:wrap;gap:8px}.choice{min-height:43px;background:var(--cell);border:2px solid #595d66;border-radius:9px;padding:8px 12px;font-size:16px;color:var(--ink);cursor:pointer}.choice.active{border-color:var(--accent);background:#2c4846;font-weight:800}.swatch{width:15px;height:15px;display:inline-block;border-radius:50%;background:var(--swatch);border:1px solid #999;margin-right:6px;vertical-align:-2px}
+.gear-fields{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:12px;align-items:start;margin:18px 0}.gear-fields .field{margin:0}.gear-fields .choices{min-height:48px;align-items:center}.gear-fields .choice{padding:7px 9px;min-height:42px;font-size:15px}
+.part-editors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.part-editor{position:relative;min-width:0}.part-editor label{display:block;font-size:15px;font-weight:800;margin-bottom:7px}.color-trigger{display:flex;align-items:center;justify-content:space-between;gap:7px;width:100%;height:48px;border:1px solid #686c76;border-radius:9px;background:var(--cell);color:var(--ink);padding:8px 10px;font-size:16px;font-weight:700;cursor:pointer}.color-trigger[aria-expanded="true"]{border-color:var(--accent)}.color-trigger .left{display:flex;align-items:center;gap:7px;min-width:0}.color-trigger .chevron{color:var(--dim);font-size:14px}.color-menu{position:absolute;top:100%;left:0;margin-top:6px;width:max(100%,160px);min-width:0;background:#303238;border:1px solid #6b707a;border-radius:10px;padding:5px;box-shadow:0 10px 24px #0009;z-index:10;max-height:320px;overflow-y:auto}.color-menu[hidden]{display:none}.color-option{border:0;border-radius:7px;width:100%;display:flex;gap:10px;align-items:center;padding:9px 10px;background:transparent;color:#f5f5f5;font-size:16px;cursor:pointer;text-align:left}.color-option:hover,.color-option:focus-visible{background:#474a51}.color-option[aria-selected="true"]{background:#344e4c}.color-swatch[style*="transparent"]{background:transparent;border:1px dashed #999}.color-swatch{display:inline-block;flex-shrink:0;width:19px;height:19px;border-radius:50%;border:1px solid #b5b8c0;background:var(--swatch)}.part-intro{margin:0 0 13px;color:var(--dim);font-size:14px}
+.result{border-radius:10px;background:#202227;border:1px solid var(--edge);padding:13px 14px;margin-top:15px}.result h3{margin:0 0 10px;font-size:18px}.result h4{font-size:16px;margin:16px 0 7px;color:#f1f1f1}.result .stat:first-of-type{border-top:0}.result .pending{color:#f4c779}.result .stat dd{overflow-wrap:anywhere}.result dl{margin:0}.result .stat{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--edge);padding:8px 0}.result .stat dt{color:var(--dim)}.result .stat dd{font-weight:800;margin:0;text-align:right}.muted{font-size:14px;color:var(--dim)}.foot{display:flex;gap:12px;align-items:center;margin-top:18px}.foot button{background:var(--accent);border:0;border-radius:8px;padding:12px 14px;font-size:15px;font-weight:800;color:#092020;cursor:pointer}.note{font-size:14px;line-height:1.6;color:var(--dim);background:#202227;border-radius:8px;padding:12px;margin-top:14px}@media(max-width:850px){.layout{grid-template-columns:1fr}}@media(max-width:540px){.part-editors{gap:5px}.part-editor label{font-size:13px}.color-trigger{padding:8px 5px;font-size:14px}.color-trigger .left{gap:4px}.color-swatch{width:15px;height:15px}.color-menu{width:max(100%,135px)}.panel{padding:12px}.geargrid{gap:5px 0}.gear{padding:10px 1px}.gear-name{font-size:14px}.ring{max-width:102px}.pmarks{max-width:99px;gap:4px}.state{font-size:12px}h1{font-size:23px}h2{font-size:19px}}@media(max-width:360px){.ring{max-width:86px}.pmarks{max-width:83px}.gear-name{font-size:13px}}
+
+body.embedded{background:transparent}
+body.embedded header,body.embedded main>h1,body.embedded main>p,body.embedded main>.tip{display:none}
+body.embedded main{max-width:none;padding:0}
+body.embedded .layout{gap:14px}
+body.embedded .panel{padding:16px}
+body.embedded .foot{margin-top:10px}
+body.embedded.light{--bg:#f5f5f5;--panel:#ffffff;--cell:#f1f2f4;--edge:#d2d4d8;--ink:#202328;--dim:#555b64;--accent:#247e80;color-scheme:light}
+body.embedded.light .panel,body.embedded.light .result{background:var(--panel)}
+body.embedded.light .gear.selected{background:#e8f4f4}
+body.embedded.light .color-trigger,body.embedded.light select{background:var(--cell);color:var(--ink)}
+body.embedded.light .result h4{color:var(--ink)}
+body.embedded.light .note{background:var(--cell)}
+@media(max-width:540px){body.embedded .panel{padding:12px}}
+</style></head><body>
+<header><strong>DLS TOOL HUB</strong><small>だい3ゲームch ｜ マイデータ装備・パーツ登録</small></header>
+<main><h1>マイデータ｜装備・パーツ登録</h1><p>ゲーム内の配置を参考に、装備7か所とパーツ21か所の現在状態を登録します。</p><div class="tip">品質・★に応じて装備画像が切り替わります。登録した内容はTC総合シミュレーターのマイデータと連動します。</div>
+<div class="layout"><section class="panel"><h2>◆ 装備の現在状態（7か所）</h2><div class="geargrid" id="geargrid"></div><div class="note">装備名は画像の上、パーツ3本バーは画像のすぐ下に表示しています。装備を選択して右側（スマホでは下側）から編集します。バーを押すと対応するパーツを編集できます。</div></section>
+<section class="panel"><h2>◆ 選択中の装備</h2><div class="preview"><img id="selectedimg" alt="選択中の装備"><div><strong id="selectedname"></strong><span id="selectedstate"></span></div></div>
+<div class="gear-fields"><div class="field"><label for="quality">装備の品質</label><select id="quality"></select></div><div class="field"><label for="gearstars">装備の★段階</label><select id="gearstars" aria-label="装備の★段階"></select></div></div>
+<div class="divider"></div><h2>◆ パーツ（3か所）</h2><p class="part-intro">各パーツの色を選択してください。選んだ色は装備アイコンの3本バーに反映されます。</p><div class="part-editors" id="parteditors"></div><div class="muted" style="margin-top:12px">パーツは無色・グレー・緑・青・紫・橙・赤・白の8段階で登録します（★段階なし）。装備本体とパーツはそれぞれ別に保存されます。</div>
+<div class="divider"></div><div class="result" id="stats" aria-live="polite"></div>
+<div class="note" id="summary"></div><div class="foot"><button id="reset" type="button">装備登録を初期化</button><span id="saved" class="muted" aria-live="polite"></span></div></section></div></main>
+<script>
+'use strict';
+const equipment=[
+{id:'helmet',name:'ヘルメット',column:0,row:0}, {id:'gun',name:'銃',column:2,row:0},
+{id:'armor',name:'上半身',column:0,row:1},{id:'backpack',name:'バッグ',column:1,row:1},{id:'knife',name:'ナイフ',column:2,row:1},
+{id:'pants',name:'ズボン',column:0,row:2},{id:'boots',name:'ブーツ',column:2,row:2}
+];
+const qualities=[
+{name:'ベーシック',color:'#858994',max:1,start:0},
+{name:'コモン',color:'#3faa5d',max:2,start:2},
+{name:'プレミアム',color:'#368bd1',max:3,start:5},
+{name:'エリート',color:'#9855c8',max:3,start:9},
+{name:'レジェンド',color:'#db843e',max:3,start:13},
+{name:'スプリーム',color:'#dc5057',max:0,start:17}
+];
+const pcolors=[{name:'無色',color:'transparent'},{name:'グレー',color:'#777a82'},{name:'緑',color:'#3faa5d'},{name:'青',color:'#368bd1'},{name:'紫',color:'#9855c8'},{name:'橙',color:'#db843e'},{name:'赤',color:'#dc5057'},{name:'白',color:'#f1f2f5'}];
+// 表示名は保存データの識別子と分離しています。将来の正式名称はこの表だけを変更します。
+const partLabels={
+ helmet:['パーツ1','パーツ2','パーツ3'],gun:['パーツ1','パーツ2','パーツ3'],
+ armor:['パーツ1','パーツ2','パーツ3'],backpack:['パーツ1','パーツ2','パーツ3'],
+ knife:['パーツ1','パーツ2','パーツ3'],pants:['パーツ1','パーツ2','パーツ3'],
+ boots:['パーツ1','パーツ2','パーツ3']
+};
+const storageKey='tc-mydata-equipment-ui-mock-v1';
+const embedded=new URLSearchParams(location.search).get('embedded')==='1';
+if(embedded) document.body.classList.add('embedded');
+
+const partColorVersionKey='tc-mydata-equipment-ui-part-colors-v2';
+const empty=()=>Object.fromEntries(equipment.map(e=>[e.id,{q:0,star:0,parts:Array.from({length:3},()=>({color:0}))}]));
+let records;
+let initialIndependentDataPresent=false;
+let syncingFromParent=false;
+try{
+ const stored=localStorage.getItem(storageKey);initialIndependentDataPresent=!!stored;
+ records=stored?JSON.parse(stored):empty();
+ if(!equipment.every(e=>records[e.id]&&Array.isArray(records[e.id].parts)&&records[e.id].parts.length===3))records=empty();
+ // 旧UIでは「無色」と呼んでいた0番が、実際はグレー色を示していた。
+ // 既存登録値0～6を新定義1～7へ一度だけ移行し、登録内容を保持する。
+ if(stored&&localStorage.getItem(partColorVersionKey)!=='2'){
+  equipment.forEach(e=>records[e.id].parts.forEach(part=>{
+   const oldIndex=Number(part.color);
+   part.color=Number.isFinite(oldIndex)?Math.max(1,Math.min(7,Math.floor(oldIndex)+1)):1;
+  }));
+  localStorage.setItem(storageKey,JSON.stringify(records));
+ }
+ localStorage.setItem(partColorVersionKey,'2');
+}catch{records=empty()}
+let selected='helmet',activePart=0,openPart=-1;
+const $=id=>document.getElementById(id);
+function safeState(e){const s=records[e.id];s.q=Math.max(0,Math.min(qualities.length-1,Number(s.q)||0));s.star=Math.max(0,Math.min(qualities[s.q].max,Number(s.star)||0));s.parts.forEach(p=>{p.color=Math.max(0,Math.min(7,Number(p.color)||0));delete p.star});return s}
+function url(e){const s=safeState(e);const step=qualities[s.q].start+s.star;return `assets/${e.id}_${String(step).padStart(2,'0')}.png`}
+function save(){
+ try{localStorage.setItem(storageKey,JSON.stringify(records));$('saved').textContent='保存済み'}catch{$('saved').textContent='ブラウザ内保存を利用できません'}
+ if(embedded&&!syncingFromParent)parent.postMessage({tcEquipment:'changed',records:JSON.parse(JSON.stringify(records))},'*');
+} 
+function notifySize(){if(!embedded)return;const height=Math.ceil(document.documentElement.scrollHeight);parent.postMessage({tcEquipment:'height',height},'*')}
+window.addEventListener('message',ev=>{
+ if(!embedded||ev.source!==parent||!ev.data)return;
+ if(ev.data.tcEquipment==='hello'){
+  parent.postMessage({tcEquipment:'ready',records:JSON.parse(JSON.stringify(records)),hadLocal:initialIndependentDataPresent},'*');
+  requestAnimationFrame(notifySize);return;
+ }
+ if(ev.data.tcEquipment==='theme'){
+  document.body.classList.toggle('light',ev.data.theme==='light');requestAnimationFrame(notifySize);return;
+ }
+ if(ev.data.tcEquipment!=='set')return;
+ if(!ev.data.records||typeof ev.data.records!=='object')return;
+ const incoming=ev.data.records;
+ if(!equipment.every(e=>incoming[e.id]&&Array.isArray(incoming[e.id].parts)&&incoming[e.id].parts.length===3))return;
+ syncingFromParent=true;records=JSON.parse(JSON.stringify(incoming));equipment.forEach(e=>safeState(e));
+ try{localStorage.setItem(storageKey,JSON.stringify(records));localStorage.setItem(partColorVersionKey,'2')}catch{}
+ syncingFromParent=false;render();requestAnimationFrame(notifySize);
+});
+
+function button(label,on,active=false,swatch=null){const b=document.createElement('button');b.type='button';b.className='choice'+(active?' active':'');if(swatch){const c=document.createElement('span');c.className='swatch';c.style.setProperty('--swatch',swatch);b.append(c)}b.append(document.createTextNode(label));b.addEventListener('click',on);return b}
+function statsHTML(e,s){
+ // ゲーム画像から確認できた装備本体の例のみ実数値を表示する。
+ const verified=e.id==='boots'&&s.q===0&&s.star===1;
+ const gearRows=verified?
+   '<div class="stat"><dt>戦力</dt><dd>1,600</dd></div><div class="stat"><dt>スタミナ回復速度</dt><dd>+4.5%</dd></div><div class="stat"><dt>騎兵攻撃力</dt><dd>+1.5%</dd></div><div class="stat"><dt>冒険HP</dt><dd>+688</dd></div>':
+   '<div class="stat"><dt>装備本体の戦力・属性</dt><dd class="pending">数値未確認</dd></div>';
+ const partRows=s.parts.map((p,i)=>`<div class="stat"><dt>パーツ${i+1}（${pcolors[p.color].name}）</dt><dd class="pending">上昇値未対応</dd></div>`).join('');
+ return '<h3>現在のステータス</h3><h4>装備本体</h4><dl>'+gearRows+'</dl>'+ 
+ '<h4>パーツの上昇分</h4><dl>'+partRows+'</dl>'+ 
+ '<h4>装備本体＋パーツの合算</h4><dl><div class="stat"><dt>合算戦力・属性</dt><dd class="pending">未算出</dd></div></dl>'+ 
+ '<div class="muted" style="margin-top:10px">将来、パーツの色ごとの戦力・属性データが揃ったら、装備本体と3パーツの値を項目別に合計して表示します。現在はパーツ分を推測して足していません。'+(verified?' 装備本体の数値は提供された「サバイバー・スニーカー 1★」のゲーム画面に基づきます。':'')+'</div>';
+}
+function closeMenus(){openPart=-1;document.querySelectorAll('.color-menu').forEach(el=>{el.hidden=true});document.querySelectorAll('.color-trigger').forEach(el=>el.setAttribute('aria-expanded','false'))}
+function colorControl(e,s,i){
+ const wrapper=document.createElement('div');wrapper.className='part-editor';
+ const label=document.createElement('label');label.textContent=partLabels[e.id][i];label.id=`partlabel-${e.id}-${i}`;
+ const trigger=document.createElement('button');trigger.type='button';trigger.className='color-trigger';trigger.setAttribute('aria-haspopup','listbox');trigger.setAttribute('aria-expanded',String(openPart===i));trigger.setAttribute('aria-labelledby',label.id);
+ const left=document.createElement('span');left.className='left';const dot=document.createElement('span');dot.className='color-swatch';dot.style.setProperty('--swatch',pcolors[s.parts[i].color].color);
+ const v=document.createElement('span');v.textContent=pcolors[s.parts[i].color].name;left.append(dot,v);const arrow=document.createElement('span');arrow.className='chevron';arrow.textContent='▾';trigger.append(left,arrow);
+ const menu=document.createElement('div');menu.className='color-menu';menu.id=`partmenu-${e.id}-${i}`;menu.setAttribute('role','listbox');menu.setAttribute('aria-label',partLabels[e.id][i]+'の色');menu.hidden=openPart!==i;trigger.setAttribute('aria-controls',menu.id);
+ pcolors.forEach((c,j)=>{const choice=document.createElement('button');choice.type='button';choice.className='color-option';choice.setAttribute('role','option');choice.setAttribute('aria-selected',String(s.parts[i].color===j));const sw=document.createElement('span');sw.className='color-swatch';sw.style.setProperty('--swatch',c.color);choice.append(sw,document.createTextNode(c.name));choice.addEventListener('click',()=>{s.parts[i].color=j;openPart=-1;save();render()});menu.append(choice)});
+ trigger.addEventListener('click',()=>{openPart=openPart===i?-1:i;render();if(openPart===i){const focus=document.querySelector(`#partmenu-${e.id}-${i} [aria-selected="true"]`);focus?.focus()}});
+ menu.addEventListener('keydown',ev=>{const buttons=[...menu.querySelectorAll('.color-option')];const idx=buttons.indexOf(document.activeElement);if(ev.key==='ArrowDown'||ev.key==='ArrowUp'){ev.preventDefault();buttons[(idx+(ev.key==='ArrowDown'?1:-1)+buttons.length)%buttons.length].focus()}else if(ev.key==='Escape'){ev.preventDefault();openPart=-1;render();document.querySelector(`#parttrigger-${e.id}-${i}`)?.focus()}});
+ trigger.id=`parttrigger-${e.id}-${i}`;wrapper.append(label,trigger,menu);return wrapper;
+}
+function render(){
+ const grid=$('geargrid');grid.replaceChildren();
+ for(const e of equipment){const s=safeState(e);const item=document.createElement('div');item.className='gear'+(selected===e.id?' selected':'');item.setAttribute('role','button');item.tabIndex=0;item.style.gridColumn=e.column===0?(e.row===1?'1 / span 2':'2 / span 2'):e.column===1?'3 / span 2':(e.row===1?'5 / span 2':'4 / span 2');item.style.gridRow=String(e.row+1);item.setAttribute('aria-label',e.name+'を編集');
+ const name=document.createElement('div');name.className='gear-name';name.textContent=e.name;
+ const ring=document.createElement('div');ring.className='ring';const img=document.createElement('img');img.src=url(e);img.alt='';ring.append(img);
+ const bars=document.createElement('div');bars.className='pmarks';s.parts.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.className='pmark'+(selected===e.id&&activePart===i?' active':'');b.style.setProperty('--part',pcolors[p.color].color);b.title=e.name+'のパーツ'+(i+1)+'：'+pcolors[p.color].name;b.setAttribute('aria-label',b.title);b.addEventListener('click',ev=>{ev.stopPropagation();selected=e.id;activePart=i;openPart=-1;render()});bars.append(b)});
+ const state=document.createElement('div');state.className='state';state.textContent=qualities[s.q].name+(s.star?` ${s.star}★`:'');item.append(name,ring,bars,state);
+ item.addEventListener('click',()=>{selected=e.id;activePart=0;openPart=-1;render()});item.addEventListener('keydown',ev=>{if(ev.target===item&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();selected=e.id;activePart=0;openPart=-1;render()}});grid.append(item);
+ }
+ const e=equipment.find(e=>e.id===selected),s=safeState(e);$('selectedimg').src=url(e);$('selectedname').textContent=e.name;$('selectedstate').textContent=qualities[s.q].name+(s.star?` ${s.star}★`:'');$('stats').innerHTML=statsHTML(e,s);
+ const qs=$('quality');qs.replaceChildren();qualities.forEach((q,i)=>{const opt=document.createElement('option');opt.value=String(i);opt.textContent=q.name;qs.append(opt)});qs.value=String(s.q);
+ const stars=$('gearstars');stars.replaceChildren();for(let i=0;i<=qualities[s.q].max;i++){const opt=document.createElement('option');opt.value=String(i);opt.textContent=i===0?'★なし':i+'★';stars.append(opt)}stars.value=String(s.star);
+ const partEditors=$('parteditors');partEditors.replaceChildren();s.parts.forEach((p,i)=>partEditors.append(colorControl(e,s,i)));
+ 
+ $('summary').textContent=e.name+'｜装備 '+qualities[s.q].name+' '+(s.star?s.star+'★':'★なし')+'／パーツ '+s.parts.map((p,i)=>(i+1)+'='+pcolors[p.color].name).join('・');
+}
+$('gearstars').addEventListener('change',ev=>{const s=records[selected];s.star=Math.max(0,Math.min(qualities[s.q].max,Number(ev.target.value)||0));save();render()});
+$('quality').addEventListener('change',ev=>{const s=records[selected];s.q=Number(ev.target.value);s.star=Math.min(s.star,qualities[s.q].max);save();render()});
+document.addEventListener('pointerdown',ev=>{if(openPart!==-1&&!ev.target.closest('.part-editor')){closeMenus()}});document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&openPart!==-1){closeMenus()}});
+$('reset').addEventListener('click',()=>{if(confirm('装備・パーツの登録内容を初期化しますか？')){records=empty();save();render()}});
+render();
+if(embedded){
+ parent.postMessage({tcEquipment:'ready',records:JSON.parse(JSON.stringify(records)),hadLocal:initialIndependentDataPresent},'*');
+ new ResizeObserver(notifySize).observe(document.querySelector('main'));
+ window.addEventListener('load',notifySize);requestAnimationFrame(notifySize);
+}
+</script></body></html>
