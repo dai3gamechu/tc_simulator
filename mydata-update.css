@@ -1,0 +1,60 @@
+/* My Data visual refresh only. Data calculations & storage fields are unchanged. */
+#myStats{padding:18px;background:transparent;border:0;box-shadow:none}
+#myStats .mydata-section{border:1px solid var(--edge);background:var(--panel);border-radius:14px;padding:24px;margin-bottom:22px;box-shadow:var(--shadow)}
+#myStats .mydata-section > h2{font-size:23px;margin:0 0 20px;display:flex;align-items:center;gap:10px;color:var(--ink);border-bottom:1px solid var(--edge);padding-bottom:14px}
+#myStats .mydata-section > h2::before{content:'◆';color:var(--accent);font-size:16px}
+#myStats .mydata-section > p{font-size:15px;line-height:1.7;margin:0 0 18px}
+#myStats .mydata-section .two-col.nested{margin-bottom:14px}
+#myStats label{font-size:16px;font-weight:700;color:var(--ink)}
+#myStats .holdings{margin-top:14px}
+#myStats .holdings .matgrid{gap:18px}
+#myStats .holdings label{margin-bottom:0!important}
+#myStats .holdings input{font-weight:750;font-size:19px;min-height:50px;font-variant-numeric:tabular-nums}
+#myStats .kit-status-grid{gap:16px}
+#myStats .game-kit{margin:0;padding:18px;background:var(--panel2)}
+#myStats .kit-profile{display:flex;gap:17px;align-items:center;min-width:0;margin-bottom:14px}
+#myStats .kit-profile img{width:105px;height:105px;object-fit:cover;border-radius:12px;border:1px solid var(--edge);flex:none}
+#myStats .kit-profile-body{flex:1;min-width:0}
+#myStats .kit-profile header{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;justify-content:space-between}
+#myStats .kit-profile header strong{font-size:18px}
+#myStats .kit-profile .effect{font-size:15px;color:var(--muted);margin:7px 0 0;line-height:1.45}
+#myStats .kit-profile .effect b{color:var(--ink);font-weight:750}
+#myStats .game-rank{margin:13px 0}
+#myStats .game-rank button{min-height:46px;font-size:17px}
+#myStats .level-controls{gap:5px;justify-content:space-between}
+#myStats .level-controls strong{font-size:22px}
+#myStats .level-controls button{min-width:43px;min-height:46px;font-size:17px}
+#myStats .game-progress span{height:13px}
+#myStats .integrated-equipment{margin-top:16px}
+@media(max-width:780px){
+ #myStats{padding:0}
+ #myStats .mydata-section{padding:16px;margin-bottom:15px}
+ #myStats .mydata-section > h2{font-size:20px}
+ #myStats .kit-status-grid{grid-template-columns:1fr}
+ #myStats .kit-profile img{width:88px;height:88px}
+}
+@media(max-width:420px){
+ #myStats .holdings .matgrid{grid-template-columns:1fr 1fr;gap:12px}
+ #myStats .kit-profile img{width:78px;height:78px}
+ #myStats .kit-profile{gap:11px}
+ #myStats .kit-profile header strong{font-size:16px}
+ #myStats .level-controls button{min-width:37px;font-size:15px;padding:6px}
+ #myStats .level-controls strong{min-width:67px;font-size:18px}
+}
+
+/* Stable static section grouping, independent of runtime JavaScript. */
+#myStats{background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important}
+#myStats .mydata-section{display:block;border:1px solid var(--edge)!important;border-radius:14px;background:var(--panel)!important;margin:0 0 24px!important;padding:24px!important}
+#myStats .mydata-section>h2{font-size:23px!important;font-weight:800!important;padding:0 0 14px!important;margin:0 0 19px!important;border-bottom:2px solid var(--edge)!important;letter-spacing:.02em}
+#myStats .mydata-section>h2::before{content:'◆';margin-right:8px;color:var(--accent)}
+#myStats .mydata-section label{font-size:16px!important;font-weight:750!important}
+#myStats .mydata-section .matgrid{gap:18px 16px}
+#myStats #soldierInputs input{font-size:19px!important;font-weight:750!important;min-height:52px!important}
+#myStats .kit-profile{display:flex!important;align-items:center;gap:16px;margin-bottom:14px}
+#myStats .kit-profile img{display:block!important;width:105px!important;height:105px!important;object-fit:cover;border-radius:12px;flex-shrink:0}
+#myStats .kit-profile-body{min-width:0;flex:1}
+#myStats .kit-profile header strong{font-size:19px!important;line-height:1.4}
+#myStats .kit-profile .effect{margin-top:8px;font-size:16px!important;color:var(--muted)}
+#myStats .kit-profile .effect b{color:var(--ink)}
+#myStats .game-kit .level-controls button{cursor:pointer}
+@media(max-width:780px){#myStats .mydata-section{padding:16px!important}#myStats .mydata-section>h2{font-size:21px!important}#myStats .kit-profile img{width:82px!important;height:82px!important}}

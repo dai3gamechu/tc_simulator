@@ -1,0 +1,81 @@
+/* Day 3 only. Matches DLS TOOL HUB dark/light palette. */
+#d3 .d3-columns{grid-template-columns:minmax(0,1.15fr) minmax(340px,1fr)}
+#d3 .d3-section{padding-top:22px;margin-top:22px;border-top:2px solid var(--edge)}
+#d3 .d3-section:first-of-type{margin-top:0;padding-top:0;border-top:0}
+#d3 .d3-section h3,#d3 .d3-steps h3{font-size:20px;margin:0 0 17px}
+#d3 .d3-field{display:block;font-size:16px;font-weight:700;margin-bottom:14px;color:var(--ink)}
+#d3 .d3-number{width:100%;min-width:0;margin-top:8px;min-height:49px;border:1px solid var(--edge);border-radius:9px;background:var(--panel2);color:var(--ink);font-size:18px;font-weight:650;padding:10px 12px}
+#d3 .d3-check{display:flex;align-items:center;gap:9px;margin:14px 0;font-size:16px;font-weight:650;color:var(--ink)}
+#d3 .d3-check input{flex:none;width:19px;height:19px;accent-color:var(--accent)}
+#d3 .d3-info{background:var(--panel2);padding:13px 14px;border-left:3px solid var(--blue);border-radius:9px;font-size:15px;line-height:1.7}
+#d3 .d3-modes{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:15px}
+#d3 .d3-modes button{background:var(--panel2);color:var(--ink);border:1px solid var(--edge);border-radius:9px;padding:10px 15px;font-weight:750}
+#d3 .d3-modes button.on{border-color:var(--accent);color:var(--accent);background:var(--panel)}
+#d3 .d3-target-settings[hidden]{display:none}
+#d3 .d3-note{font-size:15px;color:var(--muted);line-height:1.7;margin:9px 0 15px}
+#d3 .d3-upgrade-row{display:grid;grid-template-columns:minmax(90px,1fr) minmax(90px,1fr) minmax(90px,1fr);gap:8px;align-items:center;background:var(--panel2);border:1px solid var(--edge);border-radius:10px;padding:13px 12px;margin:9px 0;font-size:15px}
+#d3 .d3-upgrade-row b{text-align:right;color:var(--gold);font-size:17px}
+#d3 .d3-newtrain-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+#d3 .d3-readonly{background:var(--panel2);border:1px solid var(--edge);border-radius:10px;min-height:71px;padding:10px 12px}
+#d3 .d3-readonly span{display:block;color:var(--muted);font-size:13px}
+#d3 .d3-readonly strong{font-size:21px;color:var(--gold)}
+#d3 .d3-step{display:grid;grid-template-columns:35px minmax(0,1fr);gap:12px;margin:17px 0 23px}
+#d3 .d3-step-num{border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;background:var(--accent);color:var(--accentink);width:35px;height:35px}
+#d3 .d3-step b{font-size:17px}
+#d3 .d3-step-important{font-size:21px;font-weight:850;color:var(--gold);line-height:1.6;margin:6px 0}
+#d3 .d3-step p{color:var(--muted);font-size:15px;margin:5px 0}
+#d3 .d3-line{display:flex;justify-content:space-between;gap:15px;padding:12px 0;border-bottom:1px solid var(--edge);font-size:15px}
+#d3 .d3-line span{color:var(--muted)}
+#d3 .d3-line strong{text-align:right;overflow-wrap:anywhere}
+#d3 .d3-total{background:var(--panel2);border-radius:9px;padding:9px 12px;margin-top:14px}
+#d3 .d3-total strong{color:var(--gold);font-size:19px}
+#d3 .d3-warning{background:#672c2c;color:#fff;padding:12px;border-radius:8px;font-weight:700;margin:10px 0;line-height:1.65}
+#d3 .d3-ok{background:var(--panel2);border-left:3px solid var(--accent);padding:12px;margin:12px 0;border-radius:8px}
+#d3 .d3-reflect .primary{margin-top:17px;min-height:51px}
+@media(max-width:1150px){#d3 .d3-columns{grid-template-columns:1fr}}
+@media(max-width:600px){#d3 .d3-newtrain-row{grid-template-columns:1fr}#d3 .d3-upgrade-row{grid-template-columns:1fr 1fr}#d3 .d3-upgrade-row strong{grid-column:1/-1}#d3 .d3-upgrade-row b{grid-column:2}#d3 .d3-step-important{font-size:18px}}
+
+/* Day 3 v2 - compact editable candidates and time-unit switch. */
+#d3 .d3-target-settings[hidden],#d3 #d3MinutesWrap[hidden],#d3 #d3DhmWrap[hidden]{display:none!important}
+#d3 .d3-speed-settings{padding:13px 15px;border:1px solid var(--edge);border-radius:10px;background:var(--panel2);margin:14px 0}
+#d3 .d3-speed-head{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+#d3 .d3-speed-head h4{font-size:16px;margin:0}
+#d3 .d3-time-switch{display:flex;gap:6px}
+#d3 .d3-time-switch button{background:var(--panel);color:var(--ink);border:1px solid var(--edge);border-radius:7px;padding:8px 12px;font-weight:700}
+#d3 .d3-time-switch button.on{border-color:var(--accent);color:var(--accent)}
+#d3 .d3-time-parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#d3 .d3-time-parts .d3-field{margin-bottom:0}
+#d3 .d3-upgrade-row{grid-template-columns:minmax(92px,0.8fr) minmax(116px,1.15fr) minmax(100px,0.9fr)}
+#d3 .d3-upgrade-row label{font-size:13px;color:var(--muted);font-weight:600}
+#d3 .d3-candidate-input{display:block;width:100%;min-width:0;margin-top:5px;min-height:44px;font-size:17px;font-weight:700;border:1px solid var(--edge);border-radius:8px;background:var(--panel);color:var(--ink);padding:9px}
+#d3 .d3-reset{margin-top:8px}
+#d3 .d3-reflect #d3Points{margin:8px 0 17px}
+#d3 .d3-remaining-highlight{margin-top:15px;padding:9px 12px;border:1px solid var(--edge);border-radius:9px;background:var(--panel2)}
+#d3 .d3-remaining-highlight .d3-line{align-items:center}
+#d3 .d3-remaining-highlight strong{color:var(--gold);font-size:19px}
+@media(max-width:600px){#d3 .d3-upgrade-row{grid-template-columns:minmax(76px,1fr) minmax(90px,1fr)}#d3 .d3-upgrade-row .d3-plan-count{grid-column:1/-1;text-align:right}}
+
+/* Day 3 v3: editable additional training count and grounded maximum. */
+#d3 .d3-train-control{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:10px;row-gap:7px}
+#d3 .d3-train-control .d3-field{grid-column:1/-1;margin:0}
+#d3 .d3-train-control .d3-number{margin-top:8px}
+#d3 .d3-train-limit{font-size:15px;color:var(--muted);white-space:nowrap;padding:9px 0}
+#d3 .d3-train-limit strong{font-size:19px;color:var(--gold)}
+#d3 .d3-max-reset{padding:9px 12px;white-space:nowrap}
+#d3 .d3-train-message{grid-column:1/-1;color:var(--gold);line-height:1.5;min-height:0}
+@media(max-width:600px){#d3 .d3-train-control{grid-template-columns:minmax(0,1fr) auto}}
+
+/* Day 3 v4: tier on first row; editable count, maximum and reset on second row. */
+#d3 .d3-newtrain-row{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+#d3 .d3-newtrain-row>.d3-train-tier{margin:0;max-width:270px;width:100%}
+#d3 .d3-train-control{display:grid;grid-template-columns:minmax(145px,1fr) auto auto;gap:10px;align-items:end}
+#d3 .d3-train-control>.d3-field{grid-column:auto;margin:0}
+#d3 .d3-train-limit{grid-column:auto;align-self:end;padding:0 0 14px}
+#d3 .d3-max-reset{grid-column:auto;align-self:end;margin-bottom:4px}
+#d3 .d3-train-message{grid-column:1/-1}
+@media(max-width:620px){
+ #d3 .d3-train-control{grid-template-columns:minmax(0,1fr) auto}
+ #d3 .d3-train-control>.d3-field{grid-column:1/-1}
+ #d3 .d3-train-limit{grid-column:1;margin:0;padding:0;align-self:center}
+ #d3 .d3-max-reset{grid-column:2;margin:0;align-self:center}
+}

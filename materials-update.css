@@ -1,0 +1,79 @@
+/* Only the My Data > Materials screen. DLS TOOL HUB shared palette is preserved. */
+#myMaterials{padding:0;background:transparent;border:0;box-shadow:none}
+#myMaterials .materials-group{border:1px solid var(--edge);background:var(--panel);border-radius:14px;padding:24px;margin:0 0 22px;box-shadow:var(--shadow)}
+#myMaterials .materials-group>h2{font-size:23px;font-weight:800;line-height:1.35;margin:0 0 15px;padding:0 0 13px;border-bottom:2px solid var(--edge)}
+#myMaterials .materials-group>h2::before{content:'◆';font-size:16px;color:var(--accent);margin-right:9px}
+#myMaterials .materials-group>p{font-size:15px;line-height:1.65;margin:0 0 18px}
+#myMaterials .materials-group label{font-size:16px;font-weight:750;color:var(--ink)}
+#myMaterials .materials-group input{font-size:18px;min-height:47px;font-weight:650;min-width:0;width:100%;font-variant-numeric:tabular-nums}
+#myMaterials .speed-entry-grid,#myMaterials .single-materials{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#myMaterials .speed-tile,#myMaterials .single-material{background:var(--panel2);border:1px solid var(--edge);border-radius:11px;padding:17px;min-width:0}
+#myMaterials .speed-tile h3{margin:0 0 14px;font-size:18px}
+#myMaterials .speed-mode{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px}
+#myMaterials .speed-mode button{border:1px solid var(--edge);background:var(--panel2);color:var(--ink);padding:8px 16px;border-radius:8px;font-weight:750;min-height:44px}
+#myMaterials .speed-mode button.on{background:var(--accent);color:var(--accentink);border-color:var(--accent)}
+#myMaterials .speed-dhm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#myMaterials .speed-dhm label{display:block;min-width:0}
+#myMaterials .speed-dhm input{padding:9px!important}
+#myMaterials .speed-result{border-top:1px solid var(--edge);margin-top:12px;padding-top:12px;font-size:15px;color:var(--muted);line-height:1.6}
+#myMaterials .speed-result strong{color:var(--ink);font-size:17px}
+#myMaterials .single-material{display:flex;align-items:center;gap:15px}
+#myMaterials .single-material .single-details{flex:1;min-width:0}
+#myMaterials .single-material .single-details label{display:block;margin:0 0 7px}
+#myMaterials .material-square{width:85px;height:85px;flex:none;display:grid;place-items:center;background:var(--panel);border:1px solid var(--edge);border-radius:9px;overflow:hidden}
+#myMaterials .material-square img{display:block;width:100%;height:100%;object-fit:cover}
+#myMaterials .material-fallback{display:none;color:var(--muted);font-size:12px;text-align:center;padding:4px;line-height:1.4}
+#myMaterials .material-square.missing img{display:none}
+#myMaterials .material-square.missing .material-fallback{display:block}
+#myMaterials .equip-material-row{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center;gap:17px;padding:15px 0;border-bottom:1px solid var(--edge)}
+#myMaterials .equip-material-row:last-of-type{border-bottom:0}
+#myMaterials .equip-material-label{display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;font-size:15px;font-weight:800}
+#myMaterials .equip-material-label .material-square{width:90px;height:90px}
+#myMaterials .material-rarity-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;min-width:0}
+#myMaterials .material-rarity-grid label{display:block;margin:0;min-width:0}
+#myMaterials .rarity-title{display:flex;justify-content:center;align-items:center;gap:5px;font-size:14px;font-weight:750;white-space:nowrap;margin-bottom:7px}
+#myMaterials .rarity-dot{width:12px;height:12px;display:inline-block;border-radius:50%;border:1px solid var(--edge)}
+#myMaterials .material-rarity-grid input{width:100%;padding:9px!important}
+#myMaterials .materials-subtitle{margin:26px 0 12px;font-size:18px;font-weight:800}
+#myMaterials .materials-help{font-size:13px;color:var(--muted);line-height:1.6;margin-top:13px}
+@media(max-width:980px){#myMaterials .speed-entry-grid{grid-template-columns:1fr}#myMaterials .equip-material-row{grid-template-columns:100px minmax(0,1fr);gap:10px}#myMaterials .material-rarity-grid{gap:5px}}
+@media(max-width:660px){#myMaterials .materials-group{padding:15px;margin-bottom:15px}#myMaterials .materials-group>h2{font-size:20px}#myMaterials .single-materials{grid-template-columns:1fr}#myMaterials .material-square{width:72px;height:72px}#myMaterials .equip-material-row{display:block;padding:17px 0}#myMaterials .equip-material-label{flex-direction:row;justify-content:flex-start;margin-bottom:12px;text-align:left}#myMaterials .equip-material-label .material-square{width:55px;height:55px}#myMaterials .rarity-title{font-size:12px;gap:3px}#myMaterials .rarity-dot{width:9px;height:9px}#myMaterials .material-rarity-grid{gap:5px}#myMaterials .material-rarity-grid input{font-size:15px!important;padding:7px 3px!important;min-height:44px;text-align:center}#myMaterials .speed-entry-grid{gap:10px}#myMaterials .speed-tile{padding:13px}}
+
+/* Match the My Data > Strength Status input appearance. Materials tab only. */
+#myMaterials .materials-group input[data-material-value] {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 50px;
+  margin-top: 7px;
+  padding: 11px 12px !important;
+  background: var(--panel2);
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  box-shadow: none;
+  outline: none;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  -webkit-appearance: none;
+  appearance: none;
+}
+#myMaterials .materials-group input[data-material-value]:focus-visible {
+  border-color: var(--accent);
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+@media (max-width:660px) {
+  #myMaterials .material-rarity-grid input[data-material-value] {
+    font-size: 15px;
+    min-height: 44px;
+    padding: 7px 3px !important;
+    text-align: center;
+  }
+}
+
+/* III図面を既存2素材の下に配置 */
+#carInputs .single-material:nth-child(3){grid-column:1 / -1}
+@media(max-width:640px){#carInputs .single-material:nth-child(3){grid-column:auto}}

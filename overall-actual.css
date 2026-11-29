@@ -1,0 +1,18 @@
+/* Overall page only: confirmed daily point totals */
+.overall-day-card .overall-status{display:inline-block;margin-left:6px;font-weight:800;font-size:12px;border-radius:999px;padding:3px 8px;border:1px solid var(--edge);color:var(--muted)}
+.overall-day-card .overall-status.confirmed{color:var(--accent);border-color:var(--accent)}
+.overall-day-card .overall-status.planned{color:var(--gold)}
+.overall-day-card .overall-plan-note{font-size:13px;color:var(--muted);margin:0 0 13px;line-height:1.5;min-height:20px}
+.overall-day-card .overall-actual-area{padding:12px;border-radius:9px;border:1px solid var(--edge);background:var(--panel2);margin:10px 0 16px}
+.overall-day-card .overall-actual-area>label{display:block;font-weight:750;font-size:14px;margin:0 0 7px}
+.overall-day-card .overall-actual-area input{width:100%;min-width:0;box-sizing:border-box;background:var(--panel);color:var(--ink);border:1px solid var(--edge);padding:10px 12px;border-radius:8px;font-size:18px;min-height:44px}
+.overall-day-card .overall-actual-buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.overall-day-card .overall-actual-buttons button{flex:1;min-width:100px;padding:9px 11px;border:1px solid var(--accent);border-radius:8px;background:var(--accent);color:var(--accentink);font-size:14px;font-weight:750;cursor:pointer;min-height:40px}
+.overall-day-card .overall-actual-buttons button.overall-release{border-color:var(--edge);background:var(--panel);color:var(--ink)}
+.overall-day-card .overall-actual-buttons button:disabled{opacity:.45;cursor:not-allowed}
+
+/* Release v1: summary reset action, independent from saved daily calculators. */
+.overall-dashboard-actions{display:flex;justify-content:flex-end;margin:0 0 12px;gap:10px}
+.overall-reset-button{background:transparent;color:var(--ink);border:1px solid var(--edge);border-radius:9px;padding:10px 14px;font-weight:700;cursor:pointer;min-height:42px}
+.overall-reset-button:hover{border-color:#d27b7b;color:#e79c9c}
+.overall-reset-button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}

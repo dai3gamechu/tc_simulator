@@ -1,0 +1,64 @@
+/* Day 4 only; match DLS TOOL HUB dark/light theme variables */
+#d4 .d4-layout{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(330px,0.9fr);gap:16px;align-items:start}
+#d4 .d4-section{border:1px solid var(--edge);border-radius:13px;padding:19px;margin-bottom:17px;background:var(--panel2)}
+#d4 .d4-section:last-child{margin-bottom:0}
+#d4 .d4-section h2{font-size:20px;margin:0 0 15px}
+#d4 .d4-section label{font-size:16px;font-weight:700;display:block;margin:0 0 14px}
+#d4 .d4-section label input:not([type=checkbox]){display:block;width:100%;font-size:18px;font-weight:700;margin-top:7px;padding:10px 13px;min-width:0;min-height:47px;background:var(--panel);color:var(--ink);border:1px solid var(--edge);border-radius:9px}
+#d4 .d4-kit-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 12px;margin:9px 0;background:var(--panel);border:1px solid var(--edge);border-radius:11px;min-width:0}
+#d4 .d4-kit-left{display:flex!important;align-items:center;gap:11px;margin:0!important;min-width:0;flex:1;cursor:pointer}
+#d4 .d4-kit-left img{height:65px;width:65px;object-fit:cover;border-radius:9px;flex:none}
+#d4 .d4-kit-left input{flex:none;accent-color:var(--accent);height:20px;width:20px}
+#d4 .d4-kit-left span{min-width:0;overflow-wrap:anywhere}#d4 .d4-kit-left strong{display:block;font-size:17px}#d4 .d4-kit-left small{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:4px}
+#d4 .d4-kit-priority{display:flex;align-items:center;gap:5px;flex:none}#d4 .d4-kit-priority b{font-size:14px;color:var(--gold);margin-right:5px}
+#d4 .d4-kit-priority button,#d4 .d4-adjust button{min-width:38px;min-height:40px;padding:6px;border:1px solid var(--edge);border-radius:8px;background:var(--panel2);color:var(--ink)}
+#d4 .d4-resources{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#d4 .d4-resource{display:flex!important;flex-direction:column;gap:8px;align-items:center;text-align:center;background:var(--panel);border:1px solid var(--edge);border-radius:10px;padding:12px!important;min-width:0;margin:0!important}
+#d4 .d4-resource img{width:64px;height:64px;object-fit:cover;border-radius:8px}
+#d4 .d4-resource>span{width:100%;font-size:14px}#d4 .d4-resource input{font-variant-numeric:tabular-nums}
+#d4 .d4-resources>small{grid-column:1/-1;color:var(--muted)}
+#d4 .d4-run-message{font-size:15px;line-height:1.7;margin:11px 0 0;color:var(--muted)}
+#d4 .d4-total{background:var(--panel2);padding:16px;border-radius:10px;margin:18px 0}
+#d4 .d4-total span{display:block;font-size:15px;color:var(--muted)}#d4 .d4-total strong{font-size:28px;color:var(--gold);overflow-wrap:anywhere}
+#d4 .d4-minor-title,#d4 #d4summary>h3{font-size:19px;margin:21px 0 12px;border-top:1px solid var(--edge);padding-top:18px}
+#d4 .d4-plan-item{background:var(--panel2);border:1px solid var(--edge);padding:14px;border-radius:11px;margin:8px 0}
+#d4 .d4-plan-item header{display:flex;align-items:center;justify-content:space-between;gap:9px;font-size:17px;font-weight:750}
+#d4 .d4-adjust{display:flex;gap:4px}#d4 .d4-diff{margin:8px 0;line-height:1.7;font-size:15px}#d4 .d4-diff b{color:var(--accent);padding:0 5px}
+#d4 .d4-plan-sub{font-size:14px;color:var(--muted)}#d4 .d4-plan-pt{font-size:18px;color:var(--gold);display:block;margin-top:7px}
+#d4 .d4-valid{border-left:3px solid var(--accent);background:var(--panel2);padding:12px;border-radius:8px;margin:12px 0}
+#d4 #day4Apply{margin-top:16px;min-height:52px}
+@media(max-width:1180px){#d4 .d4-layout{grid-template-columns:1fr}}
+@media(max-width:700px){#d4 .d4-section{padding:13px}#d4 .d4-kit-item{flex-wrap:wrap}#d4 .d4-kit-priority{margin-left:auto}#d4 .d4-resources{grid-template-columns:1fr 1fr}#d4 .d4-resource:nth-child(3){grid-column:1/-1}#d4 .d4-kit-left img{width:56px;height:56px}}
+
+/* Day 4 v3: compact result cards; reuses the six square kit photos and five-step gauge */
+#d4 .d4-plan-main{display:flex;align-items:center;gap:14px;margin:14px 0 10px;min-width:0}
+#d4 .d4-plan-image{width:78px;height:78px;object-fit:cover;border-radius:10px;flex:none}
+#d4 .d4-plan-state{flex:1;min-width:0}
+#d4 .d4-plan-from{color:var(--muted);font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+#d4 .d4-plan-to{margin-top:5px;display:flex;flex-direction:column;gap:3px}
+#d4 .d4-plan-to small{color:var(--muted);font-size:13px}
+#d4 .d4-plan-to strong{font-size:21px;line-height:1.35;overflow-wrap:anywhere}
+#d4 .d4-plan-steps{margin-top:8px;font-weight:750;font-size:16px;color:var(--accent)}
+#d4 .d4-plan-progress{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:9px 0 13px}
+#d4 .d4-plan-progress span{height:8px;border-radius:4px;background:var(--edge)}
+#d4 .d4-plan-progress span.filled{background:#e4b52d}
+#d4 .d4-plan-points{padding:12px 13px;background:var(--panel);border-radius:9px;display:flex;flex-direction:column;gap:3px;margin-bottom:10px}
+#d4 .d4-plan-points small{color:var(--muted);font-size:13px}
+#d4 .d4-plan-points strong{color:var(--gold);font-size:25px;line-height:1.25;overflow-wrap:anywhere}
+#d4 .d4-plan-sub{line-height:1.7}
+@media(max-width:520px){#d4 .d4-plan-item{padding:12px}#d4 .d4-plan-image{width:63px;height:63px}#d4 .d4-plan-to strong{font-size:18px}#d4 .d4-plan-points strong{font-size:21px}#d4 .d4-plan-item header{font-size:15px}}
+
+/* Day 4 v4: current and upgraded status in two readable lines */
+#d4 .d4-plan-to{margin-top:5px;display:flex;flex-direction:row;align-items:baseline;flex-wrap:wrap;column-gap:5px;row-gap:0;line-height:1.5}
+#d4 .d4-plan-to-label{font-weight:700;font-size:16px;white-space:nowrap}
+#d4 .d4-plan-to strong{font-size:22px;line-height:1.35}
+#d4 .d4-plan-to .d4-plan-steps{margin:0;font-size:17px;font-weight:800;color:var(--accent);white-space:nowrap}
+@media(max-width:520px){#d4 .d4-plan-to strong{font-size:19px}#d4 .d4-plan-to .d4-plan-steps{font-size:15px}}
+
+/* Day 4 v5: make priority controls conspicuous, responsive, and accessible */
+#d4 .d4-kit-priority{gap:8px;flex-wrap:nowrap}
+#d4 .d4-kit-priority b{font-size:18px;font-weight:850;color:var(--gold);white-space:nowrap;margin-right:6px}
+#d4 .d4-kit-priority button{font-size:17px;font-weight:850;min-width:43px;min-height:44px;background:var(--panel2);border:1.5px solid var(--accent);color:var(--accent);cursor:pointer}
+#d4 .d4-kit-priority button:hover:not(:disabled){background:var(--accent);color:var(--panel)}
+#d4 .d4-kit-priority button:disabled{opacity:.32;border-color:var(--edge);color:var(--muted);cursor:not-allowed}
+@media(max-width:550px){#d4 .d4-kit-priority b{font-size:17px}#d4 .d4-kit-priority button{min-width:40px;min-height:42px}}

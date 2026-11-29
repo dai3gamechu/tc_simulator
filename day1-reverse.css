@@ -1,0 +1,62 @@
+/* 1日目限定：共通デザインは変更しない */
+#d1 .d1-speed-wrap{margin:14px 0 16px}#d1 .d1-speed-wrap>label{display:block;font-weight:750;font-size:16px;margin-bottom:8px}#d1 .d1-speed-row{display:flex;gap:8px;align-items:stretch;flex-wrap:nowrap}#d1 .d1-number-wrap{display:flex;flex:1;min-width:0;background:var(--panel2);border:1px solid var(--edge);border-radius:8px;overflow:hidden}#d1 .d1-number-wrap input{flex:1;min-width:0;width:100%;border:0;background:transparent;border-radius:0;font-size:18px;margin:0;padding:10px 11px;appearance:textfield;-moz-appearance:textfield}#d1 .d1-number-wrap input::-webkit-inner-spin-button,#d1 .d1-number-wrap input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}#d1 .d1-spin{width:31px;display:flex;flex-direction:column;border-left:1px solid var(--edge)}#d1 .d1-spin button{min-height:0;height:50%;font-size:10px;padding:0;border:0;color:var(--ink);background:var(--panel)}#d1 .d1-spin button+button{border-top:1px solid var(--edge)}#d1 .d1-speed-buff{flex:none;min-width:76px;border:1px solid var(--edge);background:var(--panel2);color:var(--ink);border-radius:8px;font-weight:750;padding:10px 9px}#d1 .d1-speed-wrap .note-small{margin-top:7px}#d1 .d1-pre-tier{display:block;font-size:16px;font-weight:700;margin:16px 0}#d1 .d1-pre-tier select{display:block;max-width:210px;width:100%;background:var(--panel2);color:var(--ink);border:1px solid var(--edge);border-radius:8px;padding:10px;margin-top:7px}#d1 .d1-key-result{display:flex;flex-direction:column;gap:5px;border:1px solid var(--edge);border-radius:10px;padding:15px;margin-bottom:12px;background:var(--panel2)}#d1 .d1-key-result strong{color:var(--gold);font-size:24px}#d1 .d1-key-result small{color:var(--muted);font-size:14px}#d1 .d1-queue-details{margin:12px 0;padding:8px;border:1px solid var(--edge);border-radius:9px}#d1 .d1-queue-details summary{cursor:pointer;padding:7px;font-weight:650}#d1 .d1-ok{padding:12px;border-left:3px solid var(--accent);background:var(--panel2);border-radius:7px;margin:12px 0}#d1 #d1overview2 .line{align-items:start}#d1 #d1overview2 .line strong{text-align:right}@media(max-width:480px){#d1 .d1-speed-buff{min-width:62px;padding:8px 6px;font-size:14px}#d1 .d1-number-wrap input{padding:7px;font-size:17px}#d1 .d1-spin{width:25px}}
+
+/* Day1 STEP view */
+#d1 .d1-speed-row{gap:6px}#d1 .d1-speed-buff{min-width:0;padding:8px 10px;white-space:nowrap}#d1 .d1-speed-reset{color:var(--muted)}
+#d1 .troops{display:flex;flex-direction:column;gap:8px}#d1 .d1-troop-row{display:grid;grid-template-columns:66px 95px minmax(95px,1fr) auto;gap:10px;align-items:end;background:var(--panel2);border:1px solid var(--edge);padding:12px;border-radius:10px}#d1 .d1-troop-name{font-size:17px;align-self:center}#d1 .d1-troop-row label{margin:0;font-size:14px}#d1 .d1-troop-row input,#d1 .d1-troop-row select{width:100%;font-size:17px;min-height:42px;background:var(--panel);border:1px solid var(--edge);border-radius:7px;color:var(--ink);padding:8px 10px;margin-top:4px}#d1 .d1-count-actions{display:flex;gap:5px}#d1 .d1-count-actions button{white-space:nowrap;border:1px solid var(--edge);border-radius:7px;background:var(--panel);color:var(--ink);min-height:42px;padding:7px 9px;font-size:14px;font-weight:650}
+#d1 .d1-step-section,#d1 .d1-result-section{padding-bottom:17px;border-bottom:1px solid var(--edge);margin-bottom:18px}#d1 .d1-step-section h3,#d1 .d1-result-section h3{font-size:20px;margin:5px 0 15px!important}#d1 .d1-step{display:flex;gap:12px;align-items:flex-start;margin-bottom:15px}#d1 .d1-step-mark{display:flex;align-items:center;justify-content:center;width:36px;height:36px;flex:none;border-radius:50%;background:var(--accent);color:var(--accentink);font-weight:800}#d1 .d1-step strong{font-size:17px}#d1 .d1-step p{font-size:16px;line-height:1.65;margin:7px 0}#d1 .d1-step small{font-size:14px;color:var(--muted)}#d1 .d1-tip{padding:12px;border:1px solid var(--edge);border-left:3px solid var(--gold);border-radius:8px;margin:8px 0;font-size:15px;line-height:1.6}#d1 .d1-highlight{background:var(--panel2);padding:5px 12px;border-radius:8px;margin:11px 0}#d1 .d1-highlight strong{color:var(--gold);font-size:18px}#d1 .d1-details{border:1px solid var(--edge);border-radius:9px;padding:9px 12px;margin:10px 0}#d1 .d1-details summary{font-weight:750;font-size:15px;cursor:pointer}#d1 .d1-details small{display:block;font-size:14px;color:var(--muted);padding:9px 0;line-height:1.5}#d1 .d1-extra{margin-top:18px}#d1 #d1overview2 .line{font-size:15px;gap:10px}#d1 #d1overview2 .line strong{font-variant-numeric:tabular-nums}
+@media(max-width:600px){#d1 .d1-speed-row{flex-wrap:wrap}#d1 .d1-number-wrap{flex-basis:42%;min-width:110px}#d1 .d1-speed-buff{font-size:14px;flex:1}#d1 .d1-troop-row{grid-template-columns:63px 90px minmax(90px,1fr)}#d1 .d1-count-actions{grid-column:2/-1;justify-content:flex-end}#d1 .d1-count-actions button{min-height:36px}}
+@media(max-width:400px){#d1 .d1-troop-row{gap:6px;padding:9px}#d1 .d1-speed-row .d1-number-wrap{flex-basis:100%}}
+
+/* Day 1 plan-mode UI */
+#d1 .d1-planning-mode{border:1px solid var(--edge);border-radius:12px;background:var(--panel2);padding:16px;margin:16px 0 20px}
+#d1 .d1-planning-mode h3{font-size:18px;margin:0 0 12px}
+#d1 .d1-mode-options{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#d1 .d1-mode-options button{background:var(--panel);border:1px solid var(--edge);border-radius:9px;color:var(--ink);padding:12px 8px;font-size:16px;font-weight:750;cursor:pointer;min-height:48px}
+#d1 .d1-mode-options button.sel{border-color:var(--accent);background:var(--accent);color:var(--accentink)}
+#d1 #d1ModeHint{font-size:15px;line-height:1.55;margin:11px 0}
+#d1 .d1-budget-head{display:flex;flex-wrap:wrap;column-gap:12px;row-gap:5px;border-top:1px solid var(--edge);padding-top:11px;font-size:14px}
+#d1 .d1-budget-head strong{font-size:16px}#d1 .d1-budget-head small{flex-basis:100%;color:var(--muted);font-size:14px}
+#d1 .d1-advice{padding:10px 12px;border-left:3px solid var(--gold);border-radius:7px;background:var(--panel2);margin:8px 0;font-size:15px;line-height:1.55}
+@media(max-width:430px){#d1 .d1-mode-options{grid-template-columns:1fr}}
+
+/* Day 1 unified setup: one editable plan, clearer sections */
+#d1 .d1-setup-section{margin-top:18px;padding:17px 15px 19px;border:1px solid var(--edge);border-radius:12px;background:var(--panel2)}
+#d1 .d1-setup-section+.d1-setup-section{margin-top:14px}
+#d1 .d1-setup-section>h3{font-size:19px;font-weight:800;margin:0 0 12px;color:var(--ink)}
+#d1 .d1-setup-explain{font-size:15px;line-height:1.55;color:var(--muted);margin:0 0 13px}
+#d1 .d1-setup-section .d1-speed-wrap{margin:0}
+#d1 .d1-setup-section .d1-speed-wrap>label{display:none}
+#d1 .d1-setup-section .d1-pre-tier{margin:0;max-width:250px}
+#d1 .d1-setup-section .d1-troop-row{background:var(--panel);}
+#d1 .d1-count-actions button[data-d1-zero-count]{min-width:40px}
+#d1 .d1-mode-options button{font-size:16px}
+@media(max-width:750px){#d1 .d1-setup-section{padding:14px 11px}#d1 .d1-troop-row{grid-template-columns:60px 88px minmax(78px,1fr);gap:7px}#d1 .d1-count-actions{grid-column:2/-1;justify-content:flex-end;flex-wrap:wrap}}
+
+/* Day 1 Ver.5: prominent STEP instructions and review/reflect action before details */
+#d1 .d1-step-section{padding-bottom:12px;margin-bottom:16px}
+#d1 .d1-step-content{min-width:0;flex:1}
+#d1 .d1-step-content>strong{font-size:18px;display:block;margin:1px 0 8px}
+#d1 .d1-step-main{font-size:clamp(20px,2.3vw,25px);font-weight:850;line-height:1.4;color:var(--gold);margin:9px 0 8px;overflow-wrap:anywhere}
+#d1 .d1-step-main span{font-variant-numeric:tabular-nums}
+#d1 .d1-step-queues{display:grid;gap:6px;margin:8px 0 11px}
+#d1 .d1-step-queues>div{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;font-size:16px;line-height:1.5}
+#d1 .d1-step-queues b{min-width:55px;color:var(--ink)}
+#d1 .d1-step-queues span{font-weight:800;color:var(--gold);font-size:19px;font-variant-numeric:tabular-nums}
+#d1 .d1-step-remain{padding:9px 12px;border:1px solid var(--edge);border-left:4px solid var(--gold);border-radius:8px;font-size:17px;line-height:1.5;margin:12px 0}
+#d1 .d1-step-remain strong{font-size:21px;color:var(--gold);font-weight:850}
+#d1 .d1-step-content>p{font-size:16px;line-height:1.65}
+#d1 .d1-step-content>small{font-size:14px;display:block;line-height:1.55}
+#d1 .d1-approval{margin:14px 0 24px;padding:17px;background:var(--panel2);border:1px solid var(--edge);border-radius:12px}
+#d1 .d1-approval h3{font-size:18px;margin:0 0 10px}
+#d1 .d1-approval button{margin-top:10px;min-height:48px;font-size:16px}
+#d1 .d1-approval .validation,#d1 .d1-approval .d1-advice,#d1 .d1-approval .d1-ok{font-size:16px;line-height:1.55}
+@media(max-width:550px){#d1 .d1-approval{padding:13px}#d1 .d1-step-main{font-size:21px}}
+
+/* Day 1: current status remains an independent section before calculation mode. */
+#d1 .d1-current-section{margin:16px 0 14px;}
+#d1 .d1-current-section>label{display:block;margin:0 0 14px;font-size:15px;font-weight:700;}
+#d1 .d1-current-section>label input{margin-top:8px;}
+#d1 .d1-current-section>label:last-of-type{margin-bottom:0;}
+#d1 .d1-current-section .validation{margin-top:10px;}
+#d1 .d1-current-section+.d1-planning-mode{margin-top:14px;}

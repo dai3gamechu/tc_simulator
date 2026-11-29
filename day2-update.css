@@ -1,0 +1,74 @@
+/* Day 2 only. All previous tool UIs and calculation styles are unchanged. */
+#d2 .d2-section + .d2-section{margin-top:25px;padding-top:23px;border-top:2px solid var(--edge)}
+#d2 .d2-section h2{margin:0 0 16px;font-size:21px}
+#d2 .d2-current-label{display:block;margin-bottom:8px;font-size:16px;font-weight:750}
+#d2 .d2-number{display:block;min-width:0;width:100%;min-height:48px;border:1px solid var(--edge);border-radius:9px;background:var(--panel2);color:var(--ink);font-size:18px;font-weight:650;padding:10px 13px;outline-color:var(--accent);box-shadow:none;appearance:none;-webkit-appearance:none}
+#d2 .d2-number:focus{border-color:var(--accent);outline:2px solid color-mix(in srgb,var(--accent) 25%,transparent)}
+#d2 .d2-item{display:flex;align-items:center;gap:12px;padding:13px;margin:0 0 10px;border:1px solid var(--edge);border-radius:11px;background:var(--panel2)}
+#d2 .d2-item-info{display:flex;align-items:center;gap:12px;min-width:185px;flex:1 1 185px}
+#d2 .d2-item-info img{width:55px;height:55px;object-fit:cover;border-radius:9px;flex:none}
+#d2 .d2-item-info strong{display:block;font-size:16px}
+#d2 .d2-item-info small{font-size:14px;color:var(--muted)}
+#d2 .d2-controls{display:flex;align-items:center;justify-content:flex-end;gap:5px;flex:2 1 365px;min-width:0}
+#d2 .d2-controls .d2-number{width:clamp(92px,11vw,130px);flex:1 1 110px;max-width:160px}
+#d2 .d2-controls button{flex:0 0 auto;min-height:44px;padding:8px 9px;border:1px solid var(--edge);border-radius:8px;background:var(--panel);color:var(--ink);font-weight:700;font-size:14px;white-space:nowrap}
+#d2 .d2-controls button:hover{border-color:var(--accent);color:var(--accent)}
+#d2 .d2-item-points{font-size:14px;color:var(--muted);min-width:120px;text-align:right}
+#d2 .d2-item-points strong{display:block;font-size:16px;color:var(--ink)}
+#d2 .d2-total{margin-top:13px;padding:13px;border-radius:9px;background:var(--panel2);font-weight:750}
+#d2 .d2-total strong{color:var(--gold)}
+
+
+
+
+/* v2: Day 2 layout only — preserve a visible, usable number input at all widths. */
+/* Give the item-entry panel more horizontal room without changing other days. */
+#d2 > .two-col {
+  grid-template-columns:minmax(0,1.85fr) minmax(300px,.85fr);
+  align-items:start;
+}
+#d2 > .two-col > .card { min-width:0; }
+/* A container query is based on the actual card width rather than the device width.
+   This also works in a resized desktop window or a narrow split-screen view. */
+#d2 > .two-col > .card:first-child {container-type:inline-size;}
+#d2 .d2-item {
+  display:grid;
+  grid-template-columns:minmax(155px,1fr) minmax(0,2.25fr) minmax(112px,.8fr);
+  align-items:center;
+  column-gap:10px;
+  row-gap:10px;
+}
+#d2 .d2-item-info {min-width:0; flex:none;}
+#d2 .d2-item-info > div {min-width:0;}
+#d2 .d2-controls {
+  min-width:0;
+  flex:none;
+  justify-content:flex-start;
+  gap:5px;
+}
+#d2 .d2-controls .d2-number {
+  flex:1 1 120px;
+  min-width:120px;
+  width:auto;
+  max-width:none;
+}
+#d2 .d2-item-points {min-width:0; overflow-wrap:anywhere;}
+@container (max-width:790px) {
+  #d2 .d2-item {grid-template-columns:minmax(0,1fr) auto;}
+  #d2 .d2-item-info {grid-column:1;grid-row:1;}
+  #d2 .d2-item-points {grid-column:2;grid-row:1;text-align:right;}
+  #d2 .d2-controls {grid-column:1/-1;grid-row:2;}
+  #d2 .d2-controls .d2-number {flex:1 1 145px;min-width:145px;}
+}
+@container (max-width:470px) {
+  #d2 .d2-item {gap:9px;}
+  #d2 .d2-item-info img {width:49px;height:49px;}
+  #d2 .d2-controls {flex-wrap:wrap;}
+  #d2 .d2-controls .d2-number {flex:1 1 100%;min-width:0;max-width:none;}
+  #d2 .d2-controls button {flex:1 1 42px; padding:8px 4px;}
+  #d2 .d2-item-points {font-size:12px;}
+  #d2 .d2-item-points strong {font-size:14px;}
+}
+@media (max-width:1150px) {
+  #d2 > .two-col {grid-template-columns:minmax(0,1fr);}
+}

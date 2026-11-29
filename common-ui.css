@@ -1,0 +1,81 @@
+/* TC common navigation & DLS TOOL HUB integration. No calculations modified. */
+body { min-width:0; }
+#dls-global-header { position:relative; z-index:30; }
+.main { max-width:1490px; margin:0 auto; }
+.shell { min-height:100vh; }
+.topnav {
+  position:sticky; top:0; z-index:20;
+  display:grid; grid-template-columns:repeat(8,minmax(0,1fr));
+  gap:7px; align-items:stretch;
+  overflow:visible; padding:12px 0; margin-bottom:20px;
+  background:var(--bg); border-bottom:1px solid var(--edge);
+}
+.topnav button {
+  min-width:0; width:100%; min-height:50px; padding:10px 5px;
+  font-size:16px; font-weight:750; white-space:normal;
+  line-height:1.35; text-align:center; overflow-wrap:normal;
+}
+.topnav button:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+.topnav button.active { background:var(--accent); color:var(--accentink); }
+/* HUB header uses the same localStorage theme key and dark/light palette. */
+#dls-global-header .dls-gh-nav .dls-gh-link,
+#dls-global-header .dls-gh-nav summary,
+#dls-global-header .dls-gh-drop a { font-size:15px; }
+#dls-global-header .dls-gh-mobile-nav .dls-gh-link,
+#dls-global-header .dls-gh-mobile-nav summary,
+#dls-global-header .dls-gh-mobile-nav .dls-gh-drop a { font-size:15px; }
+.intro h1 { font-size:clamp(23px,2.8vw,30px); }
+@media (max-width:1000px) {
+ .topnav { grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+}
+@media (max-width:730px) {
+ .topnav { top:0; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; padding:9px 0 12px; }
+ .topnav button { min-width:0; min-height:48px; padding:8px 2px; font-size:clamp(13px,3.8vw,16px); }
+ .main { padding:14px 12px; }
+ .intro { margin-top:6px; }
+}
+@media (max-width:360px) {
+ .topnav {gap:4px;}
+ .topnav button {padding:7px 1px; font-size:13px;}
+}
+
+
+/* DLS TOOL HUB palette parity (background and surfaces only).
+   Source of truth: DLS_TOOL_HUB/css/style.css.
+   No structural layout or calculator logic changes. */
+:root {
+  --bg:#191b1f;
+  --panel:#25272c;
+  --panel2:#303238;
+  --edge:#383b43;
+  --ink:#e7e8eb;
+  --muted:#b6bdc7;
+  --accent:#5abbb3;
+  --accentink:#10221f;
+  --shadow:0 12px 35px #00000050;
+}
+body:not(.light) {
+  background:linear-gradient(135deg,#191b1f,#1e2024 65%,#191b1f);
+}
+body.light {
+  --bg:#f2f3f5;
+  --panel:#ffffff;
+  --panel2:#f4f5f7;
+  --edge:#d5d8dd;
+  --ink:#24262b;
+  --muted:#646b77;
+  --accent:#237d87;
+  --accentink:#ffffff;
+  --shadow:0 8px 30px #18202d12;
+  background:#f2f3f5;
+}
+/* Match HUB's solid gray fields instead of blue-tinted fields. */
+body:not(.light) .card input:not([type=checkbox]),
+body:not(.light) .card select,
+body:not(.light) .field input,
+body:not(.light) .field select { background:var(--panel2); }
+
+/* Embedded My Data: equipment + parts editor */
+.integrated-equipment{margin-top:16px}
+#equipmentEditor{display:block;width:100%;height:920px;border:0;background:transparent;overflow:hidden;border-radius:12px}
+@media (max-width:850px){#equipmentEditor{height:1600px}}
