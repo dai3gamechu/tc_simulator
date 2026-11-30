@@ -16,3 +16,8 @@
 .overall-reset-button{background:transparent;color:var(--ink);border:1px solid var(--edge);border-radius:9px;padding:10px 14px;font-weight:700;cursor:pointer;min-height:42px}
 .overall-reset-button:hover{border-color:#d27b7b;color:#e79c9c}
 .overall-reset-button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* Days 6–7 have no daily ranking reward. Keep the card layout aligned. */
+.overall-day-card .overall-no-rank{display:block}
+.overall-day-card .overall-no-rank>span{display:block}
+.overall-day-card .overall-no-rank-value{display:flex;align-items:center;min-height:44px;margin-top:6px;padding:9px 12px;box-sizing:border-box;border:1px solid var(--edge);border-radius:8px;background:var(--panel2);color:var(--muted);font-weight:650}

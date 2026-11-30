@@ -45,7 +45,7 @@
       const pt = effective(key);
       if (pt !== null) { sum += pt; count++; }
     }
-    const bonus = DAYS.reduce((s,[key])=>s+number(state.bonuses[key]),0);
+    const bonus = DAYS.reduce((s,[key])=>s+(key === 'd67' ? 0 : number(state.bonuses[key])),0);
     $('allTotal').textContent = format(sum + bonus) + ' Pt';
     $('bonusTotal').textContent = '+' + format(bonus) + ' Pt';
     $('plannedCount').textContent = count + ' / 6';
@@ -68,8 +68,7 @@
             ${actual?`<button type="button" class="overall-release" data-overall-release="${key}">確定を解除</button>`:''}
           </div>
         </div>
-        <label>デイリーランキング<select class="rank-select" data-bonus="${key}">${rankOptions.map(([v,label])=>`<option value="${v}" ${String(state.bonuses[key] || 0) === v ? 'selected' : ''}>${label}</option>`).join('')}</select></label>
-        <div class="note-small">順位ボーナス：+${format(state.bonuses[key] || 0)} Pt</div>
+        ${key === 'd67' ? `<div class="overall-no-rank"><span>デイリーランキング</span><div class="overall-no-rank-value">加算なし</div></div><div class="note-small">順位ボーナス：+0 Pt</div>` : `<label>デイリーランキング<select class="rank-select" data-bonus="${key}">${rankOptions.map(([v,label])=>`<option value="${v}" ${String(state.bonuses[key] || 0) === v ? 'selected' : ''}>${label}</option>`).join('')}</select></label><div class="note-small">順位ボーナス：+${format(state.bonuses[key] || 0)} Pt</div>`}
         <button data-go="${key}">計算画面を開く →</button>
       </article>`;
     }).join('');
