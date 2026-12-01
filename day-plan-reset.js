@@ -14,7 +14,7 @@
     for(const key of ownKeys[day])delete state[key];
     if(day==='d1'){
       state.d1current=0;state.d1cap=100000000;
-      state.d1Troops=Array.from({length:3},()=>[Math.max(4,Math.min(6,Number(state.tier)||6)),0]);
+      state.d1Troops=Array.from({length:3},()=>[Math.max(4,Math.min(6,Number(state.tier)||6)),22000]);
       state.d1PlanMode='cap';state.d1PreTier=Math.max(3,(Number(state.tier)||6)-1);
       state.d1PreTierAuto=true;state.d1speed=Number(state.speed)||0;state.d1SpeedInitialized=true;state.d1SpeedEdited=false;
     }
