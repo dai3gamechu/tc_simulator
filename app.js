@@ -10,6 +10,8 @@ const defaultState={speed:94.4,tier:6,soldiers:[0,0,0,0],speedTraining:0,speedUn
 function deepCopy(x){return JSON.parse(JSON.stringify(x));}
 let state=deepCopy(defaultState);
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s==='object')state={...state,...s,kits:s.kits?.length===6?s.kits:state.kits,d5use:s.d5use||{},matHold:s.matHold||{},dayPoints:s.dayPoints||{}};}catch(e){}
+// T4 is the minimum selectable unlock tier; preserve other saved fields.
+state.tier=Math.max(4,Math.min(6,Math.floor(Number(state.tier)||6)));
 // One-time compatibility correction: internal progress is 0..4; game-visible progress is 1..5.
 // Existing saved rank/level/progress are treated as the values the player entered, NOT shifted.
 // Saved planned row indexes are unchanged; they already point to the correct internal state.

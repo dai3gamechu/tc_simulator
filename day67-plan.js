@@ -138,7 +138,8 @@ function renderResults(){const x=calculate();
 }
 function render(){renderBase();renderResults();}
 function editNumber(el,key){const digits=el.value.replace(/[^0-9]/g,'');state[key]=int(digits);el.value=format(state[key]);persist();renderMaximums();}
-for(const [id,key] of [['d67CurrentNew','d67current'],['d67CapNew','d67remaining'],['d67TargetNew','d67target']])$(id).addEventListener('input',e=>{editNumber(e.target,key);});
+for(const [id,key] of [['d67CurrentNew','d67current'],['d67TargetNew','d67target']])$(id).addEventListener('input',e=>{editNumber(e.target,key);});
+$('d67CapNew').addEventListener('input',()=>{renderMaximums();renderResults();});
 $('d67ItemsNew').addEventListener('input',e=>{const key=e.target.dataset.d67Item;if(!key)return;editNumber(e.target,key);const r=rates().find(x=>x.key===key);e.target.closest('.d67-item').querySelector('.d67-item-pts b').textContent='+'+format(r.count*r.unit)+' Pt';});
 $('d67ItemsNew').addEventListener('click',e=>{const b=e.target.closest('[data-d67-add]');if(!b)return;const key=b.dataset.d67For,n=int(b.dataset.d67Add);state[key]=n?int(state[key])+n:0;persist();renderBase();});
 $('d67SpeedInput').addEventListener('input',e=>{if(e.target.value==='')return;const value=Number(e.target.value);if(!Number.isFinite(value)||value<0)return;state.d67speed=speedRound(value);state.d67SpeedEdited=true;persist();renderMaximums();renderResults();});

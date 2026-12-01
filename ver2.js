@@ -22,6 +22,7 @@ function v2initState(){
 }
 function v2NumberInput(k,label){return `<label class="field">${label}<input class="comma-input" inputmode="numeric" data-state="${k}" value="${v2display(state[k]||0)}"></label>`;}
 function v2ChangeUi(){
+ const tierSelect=document.querySelector('select[data-state="tier"]');if(tierSelect)tierSelect.value=String(Math.max(4,Math.min(6,Number(state.tier)||6)));
  for(const k of ['d1current','d1cap','d3current','d3target','d67current','d67target','d67remaining']){const el=document.querySelector(`[data-state="${k}"]`);if(el){el.value=v2display(state[k]||0);el.classList.add('comma-input');}}
  for(const k of ['d1speed','speed']){const el=document.querySelector(`[data-state="${k}"]`);if(el){el.step='0.1';el.value=state[k];}}
  const wrap=$('d3targetWrap');wrap.classList.toggle('hidden',state.d3mode!=='target');
@@ -49,10 +50,14 @@ function v2equipmentRows(){
  const icons=['🪖','🥽','🦺','🧤','🛡️','🥾','🎒','⚔️'];
  return icons.map((icon,i)=>`<article class="equip-card"><h3>${icon} 装備 ${i+1}</h3><div class="note-small">装備本体の強化状態</div><div class="part-row"><label>品質<select data-equip-quality="${i}">${V2_QUALITIES.map(q=>`<option ${state.equipQuality[i]===q?'selected':''}>${q}</option>`).join('')}</select></label><label>★ 段階<select data-equip-star="${i}">${[0,1,2,3].map(s=>`<option value="${s}" ${state.equipmentStars[i]===s?'selected':''}>★${s}</option>`).join('')}</select></label></div><div class="divider"></div><div class="note-small">パーツ3か所（現在の状態）</div>${[0,1,2].map(p=>{const j=i*3+p,o=state.partStates[j];return `<div class="part-row"><span>パーツ${p+1}</span><div><select aria-label="装備${i+1}パーツ${p+1}の色" data-part-quality="${j}">${V2_QUALITIES.map(q=>`<option ${o.quality===q?'selected':''}>${q}</option>`).join('')}</select><select aria-label="装備${i+1}パーツ${p+1}の星" data-part-star="${j}">${[0,1,2,3].map(s=>`<option value="${s}" ${o.star===s?'selected':''}>★${s}</option>`).join('')}</select></div></div>`;}).join('')}</article>`).join('');
 }
+function v2RenderSoldiers(){
+ const max=Math.max(4,Math.min(6,Number(state.tier)||6));
+ $('soldierInputs').innerHTML=`<div class="matgrid">${[3,4,5].filter(t=>t<max).map(t=>`<label>T${t} 所持兵士数<input type="text" inputmode="numeric" autocomplete="off" data-soldier="${t-3}" value="${Math.max(0,Math.floor(v2num(state.soldiers[t-3]))).toLocaleString('ja-JP')}"></label>`).join('')}</div>`;
+}
 function v2RenderInitial(){
  v2Previous.renderInitial();
  // Soldier holdings: display localized grouping but retain numeric state in JSON.
- $('soldierInputs').innerHTML=`<div class="matgrid">${[3,4,5,6].map((tier,i)=>`<label>T${tier} 所持兵士数<input type="text" inputmode="numeric" autocomplete="off" data-soldier="${i}" value="${Math.max(0,Math.floor(v2num(state.soldiers[i]))).toLocaleString('ja-JP')}"></label>`).join('')}</div>`;
+ v2RenderSoldiers();
  $('d2Inputs').innerHTML=v2D2inputs();
  /* Keep the hidden legacy container: original renderer still targets it during kit re-renders. */
  if($('heroInputs')) $('heroInputs').hidden=true;
@@ -156,3 +161,9 @@ const d3reserveCheckbox=document.querySelector('[data-check="d3reserve"]');if(d3
 const myUpdated=$('myStats');
 if(myUpdated){const note=document.createElement('div');note.className='hint';note.textContent='ゲームと同じ5分割ゲージでランク・レベル・進行度を登録できます。装備7か所・パーツ21か所もこの画面で保存します。';$('kitStatus').before(note);}
 renderAll();
+
+// Rebuild only the visible soldier inputs when the user changes max unlocked Tier.
+document.querySelector('select[data-state="tier"]')?.addEventListener('change',()=>{
+ state.tier=Math.max(4,Math.min(6,Number(state.tier)||6));
+ queueMicrotask(v2RenderSoldiers);persist();
+});

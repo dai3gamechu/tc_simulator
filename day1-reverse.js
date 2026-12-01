@@ -15,7 +15,7 @@ const capMax=100000000;
 if(!Array.isArray(state.d1Troops)||state.d1Troops.length!==3)state.d1Troops=[[6,22000],[6,22000],[6,22000]];
 if(!state.d1SpeedInitialized){state.d1speed=round1(num(state.speed));state.d1SpeedInitialized=true;state.d1SpeedEdited=false;persist();}
 if(state.d1PlanMode!=='cap'&&state.d1PlanMode!=='budget')state.d1PlanMode='cap';
-if(state.d1PreTier===undefined)state.d1PreTier=Math.max(3,integer(state.tier)-1);
+if(state.d1PreTier===undefined){state.d1PreTier=Math.max(3,integer(state.tier)-1);state.d1PreTierAuto=true;}else if(state.d1PreTierAuto===undefined){state.d1PreTierAuto=integer(state.d1PreTier)===Math.max(3,integer(state.tier)-1);}
 function maxTier(){return Math.max(3,Math.min(6,integer(state.tier)||6));}
 function ensureTroopLayout(){
  if(troopHost.querySelector('.d1-troop-row'))return;
@@ -120,10 +120,11 @@ document.addEventListener('change',e=>{
  const el=e.target;
  if(el.dataset.troopCount!==undefined){e.stopImmediatePropagation();el.value=fmt(state.d1Troops[Number(el.dataset.troopCount)][1]);draw();return;}
  if(el.dataset.troopTier!==undefined){e.stopImmediatePropagation();state.d1Troops[Number(el.dataset.troopTier)][0]=Number(el.value);persist();draw();return;}
- if(el.dataset.state==='tier'||el.dataset.state==='speed'||el.dataset.state==='d1cap'||el.dataset.state==='d1current')redraw();
+ if(el.dataset.state==='tier'){queueMicrotask(()=>{if(state.d1PreTierAuto){state.d1PreTier=Math.max(3,maxTier()-1);persist();}refreshPreTier();draw();});}else if(el.dataset.state==='speed'||el.dataset.state==='d1cap'||el.dataset.state==='d1current')redraw();
 },true);
 speedEl.addEventListener('input',()=>{const v=Number(speedEl.value);if(speedEl.value!==''&&Number.isFinite(v)&&v>=0){state.d1speed=round1(v);state.d1SpeedEdited=true;persist();draw();}});
-tierEl.addEventListener('change',e=>{state.d1PreTier=Number(e.target.value);persist();draw();});
+document.addEventListener('tc-cap-updated',()=>draw());
+tierEl.addEventListener('change',e=>{state.d1PreTier=Number(e.target.value);state.d1PreTierAuto=false;persist();draw();});
 v2day1calc=function(){const x=calculate();return {queues:x.queues,prep:x.prepPt,usedMinutes:x.total,fromTraining:x.earned,need:x.shortfall};};
 v2Day1render=function(){draw();};
 refreshPreTier();draw();
