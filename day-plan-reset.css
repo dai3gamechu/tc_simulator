@@ -1,0 +1,13 @@
+/* Each-day controls, independent from the overall dashboard's reset. */
+.tc-day-reset-header { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; flex-wrap:wrap; }
+.tc-day-reset-header > .page-label { margin:0; }
+.tc-day-reset-button { padding:9px 14px; min-height:38px; border:1px solid #bb7777; border-radius:9px; color:#e6aaaa; background:transparent; font-size:14px; font-weight:650; cursor:pointer; }
+.tc-day-reset-button:hover,.tc-day-reset-button:focus-visible { background:rgba(180,65,65,.13); outline-offset:2px; }
+body.light .tc-day-reset-button { color:#9f3434; border-color:#b86a6a; }
+/* Speedup-cap results are separate from editable fields. */
+.tc-cap-result { margin-top:12px; padding:16px 18px; border-radius:12px; border:1px solid var(--edge, #42464f); background:var(--panel, #303238); }
+.tc-cap-result-title { font-size:14px; font-weight:700; margin-bottom:8px; color:var(--ink, inherit); }
+.tc-cap-result-value { font-size:clamp(25px,3vw,34px); line-height:1.25; font-weight:800; letter-spacing:.01em; color:var(--ink, inherit); font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.tc-cap-meter { margin-top:12px; height:9px; width:100%; border-radius:999px; overflow:hidden; background:rgba(127,139,153,.22); }
+.tc-cap-meter > span { display:block; height:100%; background:#51b7af; border-radius:999px; transition:width .12s ease-out; }
+.tc-cap-result-foot { margin-top:8px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:5px 12px; font-size:12px; color:var(--muted, #aab1c0); }
