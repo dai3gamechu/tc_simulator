@@ -49,7 +49,6 @@ function v2equipmentRows(){
  const icons=['🪖','🥽','🦺','🧤','🛡️','🥾','🎒','⚔️'];
  return icons.map((icon,i)=>`<article class="equip-card"><h3>${icon} 装備 ${i+1}</h3><div class="note-small">装備本体の強化状態</div><div class="part-row"><label>品質<select data-equip-quality="${i}">${V2_QUALITIES.map(q=>`<option ${state.equipQuality[i]===q?'selected':''}>${q}</option>`).join('')}</select></label><label>★ 段階<select data-equip-star="${i}">${[0,1,2,3].map(s=>`<option value="${s}" ${state.equipmentStars[i]===s?'selected':''}>★${s}</option>`).join('')}</select></label></div><div class="divider"></div><div class="note-small">パーツ3か所（現在の状態）</div>${[0,1,2].map(p=>{const j=i*3+p,o=state.partStates[j];return `<div class="part-row"><span>パーツ${p+1}</span><div><select aria-label="装備${i+1}パーツ${p+1}の色" data-part-quality="${j}">${V2_QUALITIES.map(q=>`<option ${o.quality===q?'selected':''}>${q}</option>`).join('')}</select><select aria-label="装備${i+1}パーツ${p+1}の星" data-part-star="${j}">${[0,1,2,3].map(s=>`<option value="${s}" ${o.star===s?'selected':''}>★${s}</option>`).join('')}</select></div></div>`;}).join('')}</article>`).join('');
 }
-function v2MatHoldings(){const grid=V2_MAT_ORDER.map((name,row)=>`<div class="mat-section-title">${name}</div><div class="mat-table">${rarities.map((rarity,col)=>{const key=name+':'+col;return `<label class="mat-cell"><img class="mat-pic" src="assets/mat_${row}_${col}.png" alt="${name} ${rarity}"><span class="note-small">${rarity}</span><input aria-label="${name} ${rarity}の個数" type="number" min="0" data-mathold="${key}" value="${v2num(state.matHold[key])}"></label>`}).join('')}</div>`).join('');return `<div class="mat-inventory">${grid}</div><div class="divider"></div><div class="matgrid">${['防御用生地','カーボン'].map(name=>`<label>${name}<input type="number" min="0" data-mathold="${name}:0" value="${v2num(state.matHold[name+':0'])}"></label>`).join('')}</div>`;}
 function v2RenderInitial(){
  v2Previous.renderInitial();
  // Soldier holdings: display localized grouping but retain numeric state in JSON.
@@ -60,7 +59,6 @@ function v2RenderInitial(){
  $('kitStatus').innerHTML=kitNames.map((_,i)=>v2RankCard(i,state.kits[i])).join('');
  /* 装備・パーツ登録は別コンポーネント。既存 iframe と入力状態を維持する。 */
  $('speedInputs').innerHTML=`<div class="matgrid">${['speedTraining','speedUniversal'].map((k,i)=>`<label>${i?'汎用':'訓練専用'}スピードアップ（分）<input type="number" min="0" data-state="${k}" value="${v2num(state[k])}"></label>`).join('')}</div><p class="muted">日・時間・分で確認したい場合は、入力後の必要時間表示で換算されます。建築・研究・治療は計算対象外です。</p>`;
- $('materialHoldings').innerHTML=v2MatHoldings();
  v2ChangeUi();renderAll();
 }
 // Correct the day 1 temporary training estimate using the formula from the preserved original calculator.
