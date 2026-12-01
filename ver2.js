@@ -162,8 +162,16 @@ const myUpdated=$('myStats');
 if(myUpdated){const note=document.createElement('div');note.className='hint';note.textContent='ゲームと同じ5分割ゲージでランク・レベル・進行度を登録できます。装備7か所・パーツ21か所もこの画面で保存します。';$('kitStatus').before(note);}
 renderAll();
 
-// Rebuild only the visible soldier inputs when the user changes max unlocked Tier.
-document.querySelector('select[data-state="tier"]')?.addEventListener('change',()=>{
- state.tier=Math.max(4,Math.min(6,Number(state.tier)||6));
- queueMicrotask(v2RenderSoldiers);persist();
-});
+// Handle unlocked Tier BEFORE later day-specific capture listeners read the state.
+// Delaying the update to a microtask let those listeners render the PREVIOUS Tier
+// (sometimes a full selection behind). Keep the same saved key for compatibility.
+document.addEventListener('change',event=>{
+ const el=event.target;
+ if(!el.matches?.('select[data-state="tier"]'))return;
+ const tier=Math.max(4,Math.min(6,Number(el.value)||6));
+ state.tier=tier;
+ // The day-1 field follows the unlocked Tier only until manually overridden.
+ if(state.d1PreTierAuto===true)state.d1PreTier=tier-1;
+ persist();
+ v2RenderSoldiers();
+},true);
